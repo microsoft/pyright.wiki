@@ -26,7 +26,7 @@ Assuming you're using the CLI of pyright, this is how I'd run with the profiler.
 
 - `npm run build:cli:dev`
 - cd to `packages/pyright`
-- `node --require pprof index.js <args to pyright>`
+- `node --require pprof index.js <args to pyright>` <-- This is running the packages/pyright/index.js file but force loading the pprof module too.
 
 This should generate a `pprof-profile-<pid>.pb.gz` file in your `packages/pyright` folder. 
 
