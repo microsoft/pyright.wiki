@@ -42,6 +42,36 @@ This should start a webserver that you can launch in the browser (it will output
 
 ### Interpreting results
 
+When you open the web page, you'll get something like so:
 
+![image](https://github.com/microsoft/pyright/assets/19672699/34bf0d26-4133-4f61-a9ee-941168cac1a5)
+
+This shows a graph of all of the major callstacks involved in the profile. A description of that graph is provided in the [pprof docs](https://github.com/google/pprof/blob/main/doc/README.md#graphical-reports).
+
+For me I wanted to know why the [importResolver](https://github.com/microsoft/pyright/blob/main/packages/pyright-internal/src/analyzer/importResolver.ts) was taking so long after some changes I made. Looking at that graph it can be hard to see where `resolveImport` would be:
+
+![image](https://github.com/microsoft/pyright/assets/19672699/a149adba-f33d-4112-b1e5-b50722815e48)
+
+This shows that resolve import took 800ms total time (self time of 7ms) in the entire trace. The next thing I wanted to know was what makes up `resolveImport`?
+
+### Flame Graph
+
+If you select a node in the graph (by clicking on it), you can then use the menu at the top to filter based on that node. 
+
+![image](https://github.com/microsoft/pyright/assets/19672699/5ff1e9fa-a11f-42e9-94cf-1691b09adf50)
+
+Then if you click on flamegraph, it will generate something like this:
+
+![image](https://github.com/microsoft/pyright/assets/19672699/c1b48de9-c580-4df6-a50f-422b0b0e3f62)
+
+This is a reversed set of callstacks that were involved in 'resolveImport'. You can also get to this flamegraph by changing the URI you're looking at to include the search node. Something like: `http://localhost:41475/ui/flamegraph?f=%5EresolveImport%24`
+
+If you scroll down you should be able to find the method you're looking for and underneath it you can see what other functions it called that are taking most of the time. Clicking on one of those nodes resets the flamegraph for just that node when called by the function you originally filtered on. 
+
+I did this for `resolveImportInternal` and generated this:
+
+![image](https://github.com/microsoft/pyright/assets/19672699/a757b125-6b6a-4967-820f-b2ea14b34d0e)
+
+You can see now what functions you might try modifying to speedup `resolveImportInternal`.
 
 
