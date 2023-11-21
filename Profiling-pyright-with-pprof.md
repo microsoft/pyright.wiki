@@ -6,7 +6,7 @@ If you're interested in profiling Pyright to see what is taking so long, there's
 - [Using performance.now for instrumentation](https://developer.mozilla.org/en-US/docs/Web/API/Performance/now#examples)
 
 ## PProf
-But there was one way that does a lot of the heavy lifting for you - [Pprof](https://github.com/google/pprof-nodejs). 
+But there is one way that does a lot of the heavy lifting for you - [Pprof](https://github.com/google/pprof-nodejs). 
 
 PProf is a [sampling profiler](https://en.wikipedia.org/wiki/Profiling_(computer_programming)#Statistical_profilers) that interrupts your code at set intervals and gathers callstacks. This set of callstacks is then gathered up into a gzip file that can be used to display some very useful information. 
 
