@@ -52,7 +52,7 @@ For me I wanted to know why the [importResolver](https://github.com/microsoft/py
 
 ![image](https://github.com/microsoft/pyright/assets/19672699/a149adba-f33d-4112-b1e5-b50722815e48)
 
-This shows that resolve import took 800ms total time (self time of 7ms) in the entire trace. The next thing I wanted to know was what makes up `resolveImport`?
+This shows that resolve import took 880ms total time (self time of 7ms) in the entire trace. The next thing I wanted to know was what makes up `resolveImport`?
 
 ### Flame Graph
 
