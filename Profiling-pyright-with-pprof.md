@@ -22,11 +22,11 @@ You can follow the directions listed for [Pprof](https://github.com/google/pprof
 
 ### Running with pprof
 
-Assuming you're using the CLI of pyright, this is how I'd run with the profiler.
+Assuming you're using the CLI of Pyright, this is how I'd run with the profiler.
 
 - `npm run build:cli:dev`
 - cd to `packages/pyright`
-- `node --require pprof index.js <args to pyright>` 
+- `node --require pprof index.js <args to Pyright>` 
 
 This is running the packages/pyright/index.js file but force loading the pprof module too.
 
