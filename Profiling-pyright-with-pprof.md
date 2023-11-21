@@ -76,4 +76,10 @@ I did this for `resolveImportInternal` and generated this:
 
 You can see now what functions you might try modifying to speedup `resolveImportInternal`.
 
+In this example the 3 that stood out the most were:
+
+- `_isNativeModuleFileName`
+- `fileExistsCached`
+- `dirExistsCached`
+
 
